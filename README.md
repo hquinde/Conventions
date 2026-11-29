@@ -37,7 +37,7 @@ It edits only the convention hook entries in `~/.claude/settings.json`, `~/.clau
 
 A workspace opts in by having a root `CLAUDE.md` with a `# Project Map` or `# Last Updated` heading. The hooks are registered for every project but exit silently without one, so unrelated repos are untouched.
 
-Start the root file from [templates/CLAUDE.md.template](templates/CLAUDE.md.template). Its `# Conventions` section imports the guide (`@~/Workspaces/Conventions/GUIDE.md`), so the guide is in context every session. Run `/conventions-audit` in a workspace to check it against the guide.
+Start the root file from [templates/CLAUDE.md.template](templates/CLAUDE.md.template). Its `# Conventions` section points at the guide (`~/Workspaces/Conventions/GUIDE.md`), which is read on demand rather than loaded into every session. Run `/conventions-audit` in a workspace to check it against the guide.
 
 ## Changing the conventions
 

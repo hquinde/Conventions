@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-11-26
+
+- The guide is now a pointer, not an always-loaded import. `GUIDE.md` rule 16 and "Starting a new workspace" step 1, `templates/CLAUDE.md.template`, `README.md` and the audit skill's step 7 all dropped the `@~/Workspaces/Conventions/GUIDE.md` line; a root `CLAUDE.md`'s `# Conventions` section now only names the guide and says to read it before creating or restructuring a `CLAUDE.md`/`CONTEXT.md`. Reason: the import put ~12,000 characters (~3,000 tokens) into every session of every workspace for a document that matters on a minority of turns. `~/.claude/CLAUDE.md`'s pointer and `/conventions-audit` are what keep the conventions followed.
+- The audit skill now flags a root `CLAUDE.md` that still carries the `@` import line.
+- Applied across the nine workspace root `CLAUDE.md` files that carried the import.
+
 ## 2026-11-05
 
 - `README.md`: new "Background reading" section linking the Open Knowledge Format blog post (Google Cloud) and the Interpretable Context Methodology paper (arXiv:2603.16021), the two sources `GUIDE.md` says the conventions borrow from.

@@ -19,11 +19,15 @@
 
 ## Checkpoints
 
+<Only where a human decides something. If nobody does, delete this section and the [Checkpoint] step; don't write "None".>
+
 | After Step | Agent Presents | Human Decides |
 |------------|---------------|---------------|
 | <step number of the [Checkpoint] above> | <what the agent shows> | <what the user approves or changes> |
 
 ## Audit
+
+<Pass/fail checks that catch a real failure. Delete the section if there are none.>
 
 | Check | Pass Condition |
 |-------|---------------|

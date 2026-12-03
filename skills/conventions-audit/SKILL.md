@@ -43,12 +43,16 @@ For each bullet, flag descriptions that carry due dates, problem/file counts, "i
 
 ## 9. Index / process split
 
-For every `CLAUDE.md` that carries a `# Context` section, confirm the linked `CONTEXT.md` exists and has the stages from `~/Workspaces/Conventions/templates/CONTEXT.md.template` (Inputs, Process, Checkpoints, Audit, Outputs), and that every file it links resolves. Flag a `CLAUDE.md` that holds standing process rules inline and has no `CONTEXT.md` (rule 11). Flag a `CLAUDE.md` that links its `CONTEXT.md` anywhere other than a `# Context` section (for example only inside `# Purpose`), and a `CONTEXT.md` whose stages exist only as loosely named sections instead of `## Inputs`, `## Process`, `## Checkpoints`, `## Audit`, `## Outputs`.
+For every `CLAUDE.md` that carries a `# Context` section, confirm the linked `CONTEXT.md` exists and has the stages from `~/Workspaces/Conventions/templates/CONTEXT.md.template` (Inputs, Process, Outputs; Checkpoints and Audit only where they hold something), and that every file it links resolves. Flag a stage written as "None" or "No checkpoint": it should be removed (rules 11 and 17). Flag a `CLAUDE.md` that holds standing process rules inline and has no `CONTEXT.md` (rule 11). Flag a `CLAUDE.md` that links its `CONTEXT.md` anywhere other than a `# Context` section (for example only inside `# Purpose`), and a `CONTEXT.md` whose stages exist only as loosely named sections instead of `## Inputs`, `## Process`, `## Checkpoints`, `## Audit`, `## Outputs`.
 
 ## 10. Folder Map agrees with Project Map
 
 If the root `CLAUDE.md` has a `# Project Map` but no `# Folder Map`, flag it: the map is expected (rule 15) and must not be skipped silently. Otherwise confirm the Folder Map lists exactly the folders in its `# Project Map` (plus any without their own `CLAUDE.md`), shows folders only (no filenames), and that `(you are here)` appears only on the root line of the root file (rule 15).
 
-## 11. Report
+## 11. Every line changes what the agent does
+
+Read each `CONTEXT.md`, each project skill's `SKILL.md`, and the prose in each `CLAUDE.md` against GUIDE rule 17. Flag: bans on things no step leads to ("never post from this skill", a `## Never` section), sections or steps that only say none, history (decision dates, "the owner's call", the story of a bug), explanations a step works without, and a rule stated twice. For each, say what the line would become: deleted, or rewritten as the action to take. Leave security and privacy rules, real checkpoints, and a "don't" that answers something in view pushing the wrong way.
+
+## 12. Report
 
 Start with the highest-impact findings (broken links, contradictions between files, privacy risks such as unignored personal files), then list the rest grouped by file, each as `path:line — issue`. Don't silently fix anything unless asked — this skill is a checker, not an auto-fixer.

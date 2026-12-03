@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-03
+
+- New `GUIDE.md` rule 17, "Context says what to do": every line in a `CLAUDE.md`, `CONTEXT.md` or skill must change what the agent does. Bans on things nothing prompts, sections that only say none, history, unneeded reasons and repeats are left out; a guardrail is written as the action to take, and a "don't" stays only when something in view pushes the wrong way. Security and privacy rules always stay.
+- Rule 11 and `templates/CONTEXT.md.template`: Checkpoints and Audit appear only when they hold something, never as "None".
+- `conventions-audit`: step 9 flags an empty stage; new step 11 checks rule 17 (the report is now step 12).
+- Applied across the `doit` workspace.
+
 ## 2026-11-26
 
 - The guide is now a pointer, not an always-loaded import. `GUIDE.md` rule 16 and "Starting a new workspace" step 1, `templates/CLAUDE.md.template`, `README.md` and the audit skill's step 7 all dropped the `@~/Workspaces/Conventions/GUIDE.md` line; a root `CLAUDE.md`'s `# Conventions` section now only names the guide and says to read it before creating or restructuring a `CLAUDE.md`/`CONTEXT.md`. Reason: the import put ~12,000 characters (~3,000 tokens) into every session of every workspace for a document that matters on a minority of turns. `~/.claude/CLAUDE.md`'s pointer and `/conventions-audit` are what keep the conventions followed.

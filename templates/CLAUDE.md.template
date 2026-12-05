@@ -29,6 +29,7 @@ Each subdirectory with its own `CLAUDE.md` is listed here as `- [xxx/](xxx/) —
 # Conventions
 
 - This workspace follows `~/Workspaces/Conventions/GUIDE.md` (canonical repo: [hquinde/Conventions](https://github.com/hquinde/Conventions), cloned to `~/Workspaces/Conventions`). Read it before creating or restructuring any `CLAUDE.md` or `CONTEXT.md` (skeletons in `~/Workspaces/Conventions/templates/`). When asked to add or change a convention, edit `~/Workspaces/Conventions` and log it in its `CHANGELOG.md`, never this workspace. Run `/conventions-audit` to check this workspace against it.
+- Every line in a `CLAUDE.md`, `CONTEXT.md` or skill has to change what the agent does: if deleting it would not change the next run, leave it out (GUIDE rule 17).
 
 # Last Updated
 

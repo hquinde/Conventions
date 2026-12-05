@@ -32,10 +32,11 @@ Each exits silently unless the project's root `CLAUDE.md` has `# Project Map` or
 - [hooks/mv-reminder.sh](hooks/mv-reminder.sh) — `PostToolUse`/`Bash` hook that reminds the agent to update `CLAUDE.md` entries after a `mv`/`git mv` and logs the move.
 - [hooks/check-pending-moves.py](hooks/check-pending-moves.py) — `Stop` hook that checks logged moves for stale references in `CLAUDE.md` files and blocks the turn once if any remain.
 - [hooks/stamp-claude-md-date.sh](hooks/stamp-claude-md-date.sh) — `PostToolUse`/`Edit|Write` hook that rewrites the `# Last Updated` date of an edited `CLAUDE.md`.
+- [hooks/bloat-reminder.sh](hooks/bloat-reminder.sh) — `PostToolUse`/`Edit|Write` hook that puts rule 17's test in front of the agent after a write to a `CLAUDE.md`, `CONTEXT.md` or `SKILL.md` and names the lines that trip its mechanical tells (a `Never` section, a stage that only says none, snapshot wording, stale counts and dates, bans, history, a multi-bullet `# Last Updated`).
 
 # Skills
 
-- [skills/conventions-audit/SKILL.md](skills/conventions-audit/SKILL.md) — audits a workspace's `CLAUDE.md` tree against these conventions (Project Map completeness and format line, linked bullets in both directions, typed sections, `# Last Updated` against file modification time, stale references, user-level hook wiring and leftover copies, snapshot-free descriptions and self-contained Purposes, `CLAUDE.md`/`CONTEXT.md` split, required Folder Map).
+- [skills/conventions-audit/SKILL.md](skills/conventions-audit/SKILL.md) — audits a workspace's `CLAUDE.md` tree against these conventions (Project Map completeness and format line, linked bullets in both directions, typed sections, `# Last Updated` against file modification time, stale references, user-level hook wiring and leftover copies, snapshot-free descriptions and self-contained Purposes, `CLAUDE.md`/`CONTEXT.md` split, required Folder Map, rule 17's lines that change nothing).
 
 # Changelog
 
@@ -43,4 +44,4 @@ Each exits silently unless the project's root `CLAUDE.md` has `# Project Map` or
 
 # Last Updated
 
-- 2026-11-05 — update this date whenever this file is edited.
+- 2026-12-04 — update this date whenever this file is edited.

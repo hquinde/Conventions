@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04
+
+- New hook `hooks/bloat-reminder.sh` (`PostToolUse`/`Edit|Write`): after a write to a `CLAUDE.md`, `CONTEXT.md` or `SKILL.md` it states rule 17's delete-test and lists the lines tripping its mechanical tells — a `Never` heading, a stage that only says none, snapshot wording, stale counts, dates and deadlines, bans, history, and a `# Last Updated` with more than one bullet. Registered by `install.sh` alongside the other four.
+- Rule 17's test is now a line in each root `CLAUDE.md`'s `# Conventions` section and in `templates/CLAUDE.md.template`. Reason: rule 16 keeps `GUIDE.md` a pointer rather than an import, so rule 17 was invisible on a routine edit and only `/conventions-audit` caught it, days later.
+- Rule 8 now says when a hook still earns its place: when it adds the checking rather than the rule, firing at the moment of the write.
+- `conventions-audit`: step 7 expects the new hook; step 11 flags a root `CLAUDE.md` missing rule 17's line.
+- Applied to the eight workspace `CLAUDE.md` files carrying a `# Conventions` section.
+
 ## 2026-12-03
 
 - New `GUIDE.md` rule 17, "Context says what to do": every line in a `CLAUDE.md`, `CONTEXT.md` or skill must change what the agent does. Bans on things nothing prompts, sections that only say none, history, unneeded reasons and repeats are left out; a guardrail is written as the action to take, and a "don't" stays only when something in view pushes the wrong way. Security and privacy rules always stay.

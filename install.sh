@@ -69,12 +69,14 @@ add_hooks() {
     --arg reminder "$(cmd bash claude-md-reminder.sh)" \
     --arg mv "$(cmd bash mv-reminder.sh)" \
     --arg stamp "$(cmd bash stamp-claude-md-date.sh)" \
+    --arg bloat "$(cmd bash bloat-reminder.sh)" \
     --arg check "$(cmd python3 check-pending-moves.py)" '
     {
       PostToolUse: [
         {matcher: "Write",      hooks: [{type: "command", command: $reminder}]},
         {matcher: "Bash",       hooks: [{type: "command", command: $mv}]},
-        {matcher: "Edit|Write", hooks: [{type: "command", command: $stamp}]}
+        {matcher: "Edit|Write", hooks: [{type: "command", command: $stamp}]},
+        {matcher: "Edit|Write", hooks: [{type: "command", command: $bloat}]}
       ],
       Stop: [ {hooks: [{type: "command", command: $check}]} ]
     }')
@@ -111,7 +113,7 @@ $BEGIN
 # Workspace conventions
 
 - Workspaces whose root \`CLAUDE.md\` has a \`# Project Map\` follow \`$REPO_DISPLAY/GUIDE.md\`. Read it before creating or restructuring any \`CLAUDE.md\` or \`CONTEXT.md\`; skeletons are in \`$REPO_DISPLAY/templates/\`.
-- Run \`/conventions-audit\` to check a workspace against it. The new-file, move-tracking and \`# Last Updated\` hooks are already registered user-level — don't copy them into a project.
+- Run \`/conventions-audit\` to check a workspace against it. The new-file, move-tracking, \`# Last Updated\` and context-bloat hooks are already registered user-level — don't copy them into a project.
 - Edit conventions only in \`$REPO_DISPLAY\`, a clone of https://github.com/hquinde/Conventions (log the change in its \`CHANGELOG.md\`, then commit and push); never keep a copy inside a workspace.
 $END
 EOF

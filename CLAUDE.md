@@ -13,9 +13,13 @@
 
 - [GUIDE.md](GUIDE.md) — the conventions themselves and the reasoning behind them (OKF/ICM-inspired), plus how a new workspace starts and how this bundle is installed.
 
+# Checker
+
+- [validate.py](validate.py) — the mechanical conventions checks (dangling links, Folder/Project Map agreement, `# Last Updated` present and still verified, subdirectories mapped). `--json` for machine output, `--hook` for the `Stop` hook that reports them at the end of a turn.
+
 # Install
 
-- [install.sh](install.sh) — idempotent user-level installer: registers the hooks in `~/.claude/settings.json`, symlinks the audit skill into `~/.claude/skills/`, and writes the pointer block in `~/.claude/CLAUDE.md`. `--copy` copies the skill instead of linking; `--uninstall` reverses everything.
+- [install.sh](install.sh) — idempotent user-level installer: registers the hooks (including `validate.py --hook` on `Stop`) in `~/.claude/settings.json`, symlinks the audit skill into `~/.claude/skills/`, and writes the pointer block in `~/.claude/CLAUDE.md`. `--copy` copies the skill instead of linking; `--uninstall` reverses everything.
 
 # Templates
 
@@ -29,8 +33,6 @@
 Each exits silently unless the project's root `CLAUDE.md` has `# Project Map` or `# Last Updated`.
 
 - [hooks/claude-md-reminder.sh](hooks/claude-md-reminder.sh) — `PostToolUse`/`Write` hook that reminds the agent to document a newly created file in the nearest `CLAUDE.md`.
-- [hooks/mv-reminder.sh](hooks/mv-reminder.sh) — `PostToolUse`/`Bash` hook that reminds the agent to update `CLAUDE.md` entries after a `mv`/`git mv` and logs the move.
-- [hooks/check-pending-moves.py](hooks/check-pending-moves.py) — `Stop` hook that checks logged moves for stale references in `CLAUDE.md` files and blocks the turn once if any remain.
 - [hooks/stamp-claude-md-date.sh](hooks/stamp-claude-md-date.sh) — `PostToolUse`/`Edit|Write` hook that rewrites the `# Last Updated` date of an edited `CLAUDE.md`.
 - [hooks/bloat-reminder.sh](hooks/bloat-reminder.sh) — `PostToolUse`/`Edit|Write` hook that puts rule 17's test in front of the agent after a write to a `CLAUDE.md`, `CONTEXT.md` or `SKILL.md` and names the lines that trip its mechanical tells (a `Never` section, a stage that only says none, snapshot wording, stale counts and dates, bans, history, a multi-bullet `# Last Updated`).
 
@@ -44,4 +46,4 @@ Each exits silently unless the project's root `CLAUDE.md` has `# Project Map` or
 
 # Last Updated
 
-- 2026-12-04 — update this date whenever this file is edited.
+- 2026-12-15 — update this date whenever this file is edited.

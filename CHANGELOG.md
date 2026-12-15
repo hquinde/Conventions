@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15
+
+- New `validate.py`: the mechanical conventions checks in one deterministic pass — dangling links, Folder/Project Map agreement, `# Last Updated` present and well-formed, a stamp its directory has outrun, and a subdirectory `CLAUDE.md` missing from its parent's Project Map. `--json` for machine output, `--hook` for the `Stop` hook. 102 docs in ~0.1s.
+- Removed `hooks/mv-reminder.sh` and `hooks/check-pending-moves.py`, and the per-project move log under `~/.claude/state/conventions/`. Reason: they instrumented `mv` alone, so every delete went uncaught — that one gap produced 29 of the 30 dangling links found in the first run of `validate.py`. They also matched on bare basenames, so a prose mention of a moved name was a false positive, which is why they needed a block-once-then-clear retry protocol. `validate.py` catches a reference that stops resolving whatever broke it, holds no state, and warns instead of blocking.
+- Rule 6: `# Last Updated` now means the day the file was last checked against its directory, not the day it was edited. `validate.py` flags a directory whose newest content is younger than the stamp — the drift no write-time hook can see.
+- Rule 7 rewritten around that replacement; the "How this is installed" State bullet is gone with the log.
+- `install.sh` registers four hooks instead of five, with `validate.py --hook` on `Stop`; it now strips any prior entry pointing into the bundle, not only into `hooks/`. `shasum` is no longer required.
+- `conventions-audit`: new step 0 runs `validate.py` and carries its findings; steps 3, 5 and 9 keep only what it cannot decide; the old step 6 (stale references) is gone, so the steps renumber to 11.
+
 ## 2026-12-04
 
 - New hook `hooks/bloat-reminder.sh` (`PostToolUse`/`Edit|Write`): after a write to a `CLAUDE.md`, `CONTEXT.md` or `SKILL.md` it states rule 17's delete-test and lists the lines tripping its mechanical tells — a `Never` heading, a stage that only says none, snapshot wording, stale counts, dates and deadlines, bans, history, and a `# Last Updated` with more than one bullet. Registered by `install.sh` alongside the other four.

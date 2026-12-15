@@ -8,7 +8,8 @@ Each workspace's `CLAUDE.md` tree is a schema for an agent: it names what's in e
 
 - [GUIDE.md](GUIDE.md) — the conventions and the reasoning behind them, plus how a new workspace starts and how this is installed. Start here.
 - [templates/](templates/) — skeletons for a root `CLAUDE.md`, a `.claude/CLAUDE.md`, a per-directory `CLAUDE.md`, and a `CONTEXT.md`.
-- [hooks/](hooks/) — the hooks: a new-file documentation reminder, move tracking, a stale-reference check at the end of a turn, `# Last Updated` date stamping, and a rule 17 context-bloat check on every doc write.
+- [validate.py](validate.py) — the mechanical checks (dangling links, map agreement, stamps), in well under a second. Run it by hand, in CI, or as the end-of-turn hook.
+- [hooks/](hooks/) — the hooks: a new-file documentation reminder, `# Last Updated` date stamping, and a rule 17 context-bloat check on every doc write.
 - [skills/conventions-audit/](skills/conventions-audit/SKILL.md) — a skill that audits a workspace's `CLAUDE.md` tree against the guide.
 - [install.sh](install.sh) — registers the hooks, links the skill, and adds a pointer to `~/.claude/CLAUDE.md`.
 - [CHANGELOG.md](CHANGELOG.md) — what changed and when.
@@ -22,7 +23,7 @@ The design borrows from two sources:
 
 ## Quick start
 
-Requires `bash`, `jq`, `python3`, and `shasum` (macOS or Linux).
+Requires `bash`, `jq`, and `python3` (macOS or Linux).
 
 ```sh
 git clone https://github.com/hquinde/Conventions ~/Workspaces/Conventions
@@ -37,7 +38,7 @@ It edits only the convention hook entries in `~/.claude/settings.json`, `~/.clau
 
 A workspace opts in by having a root `CLAUDE.md` with a `# Project Map` or `# Last Updated` heading. The hooks are registered for every project but exit silently without one, so unrelated repos are untouched.
 
-Start the root file from [templates/CLAUDE.md.template](templates/CLAUDE.md.template). Its `# Conventions` section points at the guide (`~/Workspaces/Conventions/GUIDE.md`), which is read on demand rather than loaded into every session. Run `/conventions-audit` in a workspace to check it against the guide.
+Start the root file from [templates/CLAUDE.md.template](templates/CLAUDE.md.template). Its `# Conventions` section points at the guide (`~/Workspaces/Conventions/GUIDE.md`), which is read on demand rather than loaded into every session. Run `validate.py <workspace>` for the mechanical checks and `/conventions-audit` for the judgment ones.
 
 ## Changing the conventions
 

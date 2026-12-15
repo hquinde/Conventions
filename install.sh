@@ -50,7 +50,7 @@ strip_hooks() {
   jq '
     if .hooks then
       .hooks |= with_entries(
-        .value |= map(select(all(.hooks[]?; (.command // "") | ascii_downcase | contains("/conventions/hooks/") | not)))
+        .value |= map(select(all(.hooks[]?; (.command // "") | ascii_downcase | contains("/conventions/") | not)))
       )
       | .hooks |= with_entries(select(.value | length > 0))
       | if (.hooks | length) == 0 then del(.hooks) else . end
@@ -59,22 +59,22 @@ strip_hooks() {
 
 # A guarded command: a moved/deleted repo makes the hook a no-op instead of an error
 # (an erroring Stop hook would block the turn).
-cmd() { # $1 interpreter, $2 script
-  printf '[ -f "%s/hooks/%s" ] && %s "%s/hooks/%s" || true' "$REPO_CMD" "$2" "$1" "$REPO_CMD" "$2"
+cmd() { # $1 interpreter, $2 path relative to the repo root, $3... extra args
+  local interp="$1" rel="$2"; shift 2
+  printf '[ -f "%s/%s" ] && %s "%s/%s"%s || true' \
+    "$REPO_CMD" "$rel" "$interp" "$REPO_CMD" "$rel" "${*:+ $*}"
 }
 
 add_hooks() {
   local new
   new=$(jq -n \
-    --arg reminder "$(cmd bash claude-md-reminder.sh)" \
-    --arg mv "$(cmd bash mv-reminder.sh)" \
-    --arg stamp "$(cmd bash stamp-claude-md-date.sh)" \
-    --arg bloat "$(cmd bash bloat-reminder.sh)" \
-    --arg check "$(cmd python3 check-pending-moves.py)" '
+    --arg reminder "$(cmd bash hooks/claude-md-reminder.sh)" \
+    --arg stamp "$(cmd bash hooks/stamp-claude-md-date.sh)" \
+    --arg bloat "$(cmd bash hooks/bloat-reminder.sh)" \
+    --arg check "$(cmd python3 validate.py --hook)" '
     {
       PostToolUse: [
         {matcher: "Write",      hooks: [{type: "command", command: $reminder}]},
-        {matcher: "Bash",       hooks: [{type: "command", command: $mv}]},
         {matcher: "Edit|Write", hooks: [{type: "command", command: $stamp}]},
         {matcher: "Edit|Write", hooks: [{type: "command", command: $bloat}]}
       ],
@@ -113,7 +113,7 @@ $BEGIN
 # Workspace conventions
 
 - Workspaces whose root \`CLAUDE.md\` has a \`# Project Map\` follow \`$REPO_DISPLAY/GUIDE.md\`. Read it before creating or restructuring any \`CLAUDE.md\` or \`CONTEXT.md\`; skeletons are in \`$REPO_DISPLAY/templates/\`.
-- Run \`/conventions-audit\` to check a workspace against it. The new-file, move-tracking, \`# Last Updated\` and context-bloat hooks are already registered user-level — don't copy them into a project.
+- Run \`$REPO_DISPLAY/validate.py <workspace>\` for the mechanical checks (dangling links, maps, stamps) and \`/conventions-audit\` for the judgment ones. The new-file, \`# Last Updated\`, context-bloat and end-of-turn validator hooks are already registered user-level — don't copy them into a project.
 - Edit conventions only in \`$REPO_DISPLAY\`, a clone of https://github.com/hquinde/Conventions (log the change in its \`CHANGELOG.md\`, then commit and push); never keep a copy inside a workspace.
 $END
 EOF
@@ -141,7 +141,7 @@ if [ "$MODE" = install ]; then
   link_skill
   write_pointer
   echo "installed from $REPO"
-  echo "  hooks  : $(jq '[.hooks[][] | .hooks[]?.command | select(ascii_downcase | contains("/conventions/hooks/"))] | length' "$SETTINGS") registered in $SETTINGS"
+  echo "  hooks  : $(jq '[.hooks[][] | .hooks[]?.command | select(ascii_downcase | contains("/conventions/"))] | length' "$SETTINGS") registered in $SETTINGS"
   echo "  skill  : $SKILL_LINK$([ -L "$SKILL_LINK" ] && echo " -> $(readlink "$SKILL_LINK")" || echo " (copy)")"
   echo "  pointer: $POINTER"
   echo "Start a new Claude Code session (or open /hooks) for hook changes to take effect."

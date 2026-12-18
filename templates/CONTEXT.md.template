@@ -1,6 +1,6 @@
 # <Directory>: <what gets made or updated here>
 
-<One sentence: the task this file governs. The template, method, or formatting rules live in the skill or doc named under Inputs — this file holds only the folder-specific rules.>
+One job: <the single thing this folder's process produces.>
 
 ## Inputs
 
@@ -14,24 +14,12 @@
 
 1. <Follow the skill or doc named above for the general method.>
 2. <Folder-specific rule.>
-3. **[Checkpoint]** <Present the result to the user for review.>
-4. Run the audit below, and revise before saving.
+3. **[Checkpoint]** <Only if a human needs to look before the next step; omit this step entirely for a settled, autonomous folder.>
+4. <Final step.>
 
-## Checkpoints
+## Check
 
-<Only where a human decides something. If nobody does, delete this section and the [Checkpoint] step; don't write "None".>
-
-| After Step | Agent Presents | Human Decides |
-|------------|---------------|---------------|
-| <step number of the [Checkpoint] above> | <what the agent shows> | <what the user approves or changes> |
-
-## Audit
-
-<Pass/fail checks that catch a real failure. Delete the section if there are none.>
-
-| Check | Pass Condition |
-|-------|---------------|
-| <check> | <how to tell it passed> |
+<Exactly one concrete pass/fail act: a person does X, a script checks Y, a model verifies Z. Never "review" alone. This is what runs whether or not a human is in the loop.>
 
 ## Outputs
 

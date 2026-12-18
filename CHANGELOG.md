@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18
+
+- `templates/CONTEXT.md.template` reworked around the actual ICM stage contract (arXiv:2603.16021 and its `icm-architect` skill, not what we'd copied before): a one-line "One job: ..." statement, then Inputs, Process, a single required **Check**, and Outputs. `Checkpoints` and `Audit` are gone as sections. Reason: a stage's only mandatory gate in the real methodology is one concrete pass/fail act (a person, a script, or a model — never "review" alone), which can be fully mechanical, so a settled folder (an animation pipeline, a build step) runs unattended; a human decision point is now a `**[Checkpoint]**` step inline in Process, added only for a run that needs one and omitted entirely otherwise, instead of a section every directory had to fill in or mark empty.
+- Rule 11 and the audit skill's index/process-split step updated to match: Check replaces Checkpoints/Audit, and the audit flags a vague Check or a Checkpoint step with nothing to check.
+- ~30 existing `CONTEXT.md` files across workspaces still use the old shape; they drift until `/conventions-audit` flags them and someone fixes them, per rule 16.
+
 ## 2026-12-15
 
 - New `validate.py`: the mechanical conventions checks in one deterministic pass — dangling links, Folder/Project Map agreement, `# Last Updated` present and well-formed, a stamp its directory has outrun, and a subdirectory `CLAUDE.md` missing from its parent's Project Map. `--json` for machine output, `--hook` for the `Stop` hook. 102 docs in ~0.1s.

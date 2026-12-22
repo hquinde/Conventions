@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-22
+
+- New rule 18: folder and file names stay lowercase (hyphen-separated for multiple words), except the conventions' own fixed filenames. Reason: a case-only name collision on a case-insensitive filesystem (APFS/NTFS) merged `Futsal-Tournament` and `futsal-tournament` into the same directory and lost files when both spellings got written to.
+- This bundle's own folder, and five existing top-level workspace folders (`Conventions`, `Fragrance-Collective`, `Futsal-Tournament`, `Math-Tutoring`, `Trade-Strategy`), renamed to lowercase to match.
+
 ## 2026-12-18
 
 - `templates/CONTEXT.md.template` reworked around the actual ICM stage contract (arXiv:2603.16021 and its `icm-architect` skill, not what we'd copied before): a one-line "One job: ..." statement, then Inputs, Process, a single required **Check**, and Outputs. `Checkpoints` and `Audit` are gone as sections. Reason: a stage's only mandatory gate in the real methodology is one concrete pass/fail act (a person, a script, or a model — never "review" alone), which can be fully mechanical, so a settled folder (an animation pipeline, a build step) runs unattended; a human decision point is now a `**[Checkpoint]**` step inline in Process, added only for a run that needs one and omitted entirely otherwise, instead of a section every directory had to fill in or mark empty.

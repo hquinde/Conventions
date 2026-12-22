@@ -1,15 +1,15 @@
 ---
 name: conventions-audit
-description: Audit a workspace's CLAUDE.md tree against the conventions defined in ~/Workspaces/Conventions/GUIDE.md. Use whenever asked to "check conventions", "verify CLAUDE.md consistency", "audit the docs", or after creating a new workspace's CLAUDE.md tree to confirm it follows the conventions.
+description: Audit a workspace's CLAUDE.md tree against the conventions defined in ~/Workspaces/conventions/GUIDE.md. Use whenever asked to "check conventions", "verify CLAUDE.md consistency", "audit the docs", or after creating a new workspace's CLAUDE.md tree to confirm it follows the conventions.
 ---
 
 # Conventions Audit
 
-Checks a workspace's `CLAUDE.md` tree against the conventions documented in `~/Workspaces/Conventions/GUIDE.md` (templates are in `~/Workspaces/Conventions/templates/`). Read the guide first if this is the first time auditing a given workspace — it explains the *why* behind each check below.
+Checks a workspace's `CLAUDE.md` tree against the conventions documented in `~/Workspaces/conventions/GUIDE.md` (templates are in `~/Workspaces/conventions/templates/`). Read the guide first if this is the first time auditing a given workspace — it explains the *why* behind each check below.
 
 ## 0. Run the checker first
 
-Run `~/Workspaces/Conventions/validate.py <workspace>` and carry its findings into the report as-is. It settles dangling links, Folder/Project Map agreement, `# Last Updated` presence and format, stamps that a directory has outrun, and subdirectories missing from a Project Map. Don't re-derive any of those by reading — the steps below cover only what it cannot decide.
+Run `~/Workspaces/conventions/validate.py <workspace>` and carry its findings into the report as-is. It settles dangling links, Folder/Project Map agreement, `# Last Updated` presence and format, stamps that a directory has outrun, and subdirectories missing from a Project Map. Don't re-derive any of those by reading — the steps below cover only what it cannot decide.
 
 ## 1. Discover the tree
 
@@ -35,7 +35,7 @@ Each `CLAUDE.md` should group its bullets under named `#` sections (e.g. `# Scri
 
 ## 6. Hooks and skill wired once, user-level
 
-Confirm `~/.claude/settings.json` registers the bundle's scripts — `hooks/claude-md-reminder.sh` on `PostToolUse`/`Write`, `hooks/stamp-claude-md-date.sh` and `hooks/bloat-reminder.sh` on `PostToolUse`/`Edit|Write`, `validate.py --hook` on `Stop` — and that `~/.claude/skills/conventions-audit` resolves. In the workspace being audited, flag (rule 16): a `conventions/` folder, copies of those scripts under `.claude/hooks/`, a `.claude/skills/conventions-audit/` copy, or project `settings.json` entries that register them (they would fire twice). Also flag any of those copies that are deleted on disk but still tracked, or whose deletion is uncommitted (`git status`): a checkout or `git checkout .` restores them and the hooks fire twice. Flag entries in the project's `.claude/settings.local.json` that point at hook or script paths that no longer exist. A project's own hooks are fine, but each must be documented with a working link in `.claude/CLAUDE.md`. Flag a root `CLAUDE.md` with no `# Conventions` section, or one whose `# Conventions` section does not name `~/Workspaces/Conventions/GUIDE.md`. The guide is a pointer, not an `@` import (GUIDE rule 16), so also flag a root `CLAUDE.md` that still carries an `@~/Workspaces/Conventions/GUIDE.md` import line. If the root `CLAUDE.md` has neither `# Project Map` nor `# Last Updated`, note that the hooks skip this workspace.
+Confirm `~/.claude/settings.json` registers the bundle's scripts — `hooks/claude-md-reminder.sh` on `PostToolUse`/`Write`, `hooks/stamp-claude-md-date.sh` and `hooks/bloat-reminder.sh` on `PostToolUse`/`Edit|Write`, `validate.py --hook` on `Stop` — and that `~/.claude/skills/conventions-audit` resolves. In the workspace being audited, flag (rule 16): a `conventions/` folder, copies of those scripts under `.claude/hooks/`, a `.claude/skills/conventions-audit/` copy, or project `settings.json` entries that register them (they would fire twice). Also flag any of those copies that are deleted on disk but still tracked, or whose deletion is uncommitted (`git status`): a checkout or `git checkout .` restores them and the hooks fire twice. Flag entries in the project's `.claude/settings.local.json` that point at hook or script paths that no longer exist. A project's own hooks are fine, but each must be documented with a working link in `.claude/CLAUDE.md`. Flag a root `CLAUDE.md` with no `# Conventions` section, or one whose `# Conventions` section does not name `~/Workspaces/conventions/GUIDE.md`. The guide is a pointer, not an `@` import (GUIDE rule 16), so also flag a root `CLAUDE.md` that still carries an `@~/Workspaces/conventions/GUIDE.md` import line. If the root `CLAUDE.md` has neither `# Project Map` nor `# Last Updated`, note that the hooks skip this workspace.
 
 ## 7. Descriptions are snapshot-free and accurate
 
@@ -43,7 +43,7 @@ For each bullet, flag descriptions that carry due dates, problem/file counts, "i
 
 ## 8. Index / process split
 
-For every `CLAUDE.md` that carries a `# Context` section, confirm the linked `CONTEXT.md` exists and has the stages from `~/Workspaces/Conventions/templates/CONTEXT.md.template` (a one-line "One job: ..." statement, Inputs, Process, Check, Outputs), and that every file it links resolves. Flag a missing or vague `## Check` ("review" alone, with no concrete person/script/model act named): it must say exactly one pass/fail act (rule 11). Flag a `**[Checkpoint]**` step written where nothing needs a human to look, or a settled/autonomous folder carrying one out of habit. Flag a `CLAUDE.md` that holds standing process rules inline and has no `CONTEXT.md` (rule 11). Flag a `CLAUDE.md` that links its `CONTEXT.md` anywhere other than a `# Context` section (for example only inside `# Purpose`), and a `CONTEXT.md` whose stages exist only as loosely named sections instead of `## Inputs`, `## Process`, `## Check`, `## Outputs`.
+For every `CLAUDE.md` that carries a `# Context` section, confirm the linked `CONTEXT.md` exists and has the stages from `~/Workspaces/conventions/templates/CONTEXT.md.template` (a one-line "One job: ..." statement, Inputs, Process, Check, Outputs), and that every file it links resolves. Flag a missing or vague `## Check` ("review" alone, with no concrete person/script/model act named): it must say exactly one pass/fail act (rule 11). Flag a `**[Checkpoint]**` step written where nothing needs a human to look, or a settled/autonomous folder carrying one out of habit. Flag a `CLAUDE.md` that holds standing process rules inline and has no `CONTEXT.md` (rule 11). Flag a `CLAUDE.md` that links its `CONTEXT.md` anywhere other than a `# Context` section (for example only inside `# Purpose`), and a `CONTEXT.md` whose stages exist only as loosely named sections instead of `## Inputs`, `## Process`, `## Check`, `## Outputs`.
 
 ## 9. Folder Map agrees with Project Map
 

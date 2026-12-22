@@ -26,7 +26,7 @@
 - [templates/CLAUDE.md.template](templates/CLAUDE.md.template) — root `CLAUDE.md` skeleton (Purpose, Folder Map, Project Map, Rules, Conventions).
 - [templates/dot-claude-CLAUDE.md.template](templates/dot-claude-CLAUDE.md.template) — `.claude/CLAUDE.md` skeleton for a workspace's own skills, hooks, and settings.
 - [templates/subdir-CLAUDE.md.template](templates/subdir-CLAUDE.md.template) — generic per-directory `CLAUDE.md` skeleton (typed sections + linked bullets).
-- [templates/CONTEXT.md.template](templates/CONTEXT.md.template) — per-directory `CONTEXT.md` skeleton for standing process rules (Inputs, Process, Checkpoints, Audit, Outputs; Checkpoints and Audit only when they hold something).
+- [templates/CONTEXT.md.template](templates/CONTEXT.md.template) — per-directory `CONTEXT.md` skeleton for standing process rules: a one-line "One job: ..." statement, then Inputs, Process, Check, Outputs. A `**[Checkpoint]**` step goes inline in Process only when a run needs one.
 
 # Hooks
 
@@ -46,4 +46,4 @@ Each exits silently unless the project's root `CLAUDE.md` has `# Project Map` or
 
 # Last Updated
 
-- 2026-12-15 — update this date whenever this file is edited.
+- 2026-12-22 — update this date whenever this file is edited.
